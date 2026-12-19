@@ -1,36 +1,29 @@
 # Hi, I'm Harmony Mncube 👋
 **Data Engineer · AWS · Johannesburg, South Africa**
 
-I build batch and real-time data pipelines and churn and segmentation models
-for large telecom datasets. AWS Certified Solutions Architect – Associate.
+[![AWS Certified Solutions Architect](https://img.shields.io/badge/AWS-Certified_Solutions_Architect_Associate-FF9900?logo=amazon-aws&logoColor=white)](https://linkedin.com/in/justbeingmrfresh)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-0A66C2?logo=linkedin&logoColor=white)](https://linkedin.com/in/justbeingmrfresh)
+[![GitHub](https://img.shields.io/badge/GitHub-bigcatego-181717?logo=github&logoColor=white)](https://github.com/bigcatego)
 
-## 🚀 Featured project: real-time location-based campaign pipeline on AWS
-[**geo-campaign-pipeline**](https://github.com/bigcatego/geo-campaign-pipeline): an AWS-native, serverless-first
-rebuild of the real-time campaign pattern I built at Telkom, using synthetic data only.
+I design and build production-grade real-time streaming architectures, batch data pipelines, and machine learning models for telecom-scale datasets.
 
-`Simulated telecom events → Kinesis → Glue Structured Streaming (PySpark) → S3 data lake + DynamoDB → Lambda + SNS offers`
-A daily batch layer (EventBridge, Step Functions, Athena) is in progress.
+---
 
-- **Streaming ETL:** validates events, joins customer, tower and store-zone reference data with broadcast joins, and flags customers inside a store geofence
-- **Bad-data handling:** malformed events are routed to a quarantine prefix with reason codes (~2% injected bad records, confirmed in a live run)
-- **Idempotent by design:** DynamoDB conditional writes give one offer per customer per store per 24h; the Lambda is safe against stream redelivery
-- **Cost and safety guardrails:** hourly notification cap, dead-letter queue, KMS encryption, least-privilege IAM, S3 lifecycle rules, one-command teardown
-- **Engineering quality:** infrastructure as code (SAM/CloudFormation), 49 automated tests including Spark transform tests, CI with ruff, cfn-lint and pytest, and architecture decision records for the trade-offs
+## 🚀 Featured Project: Real-Time Location-Based Campaign Pipeline
 
-## 💼 What I did at Telkom (Jan 2024 – Nov 2026)
-- Built a real-time, location-based campaign engine with Kafka and PySpark, targeting ~100K customers a day within ~15 minutes of them arriving near a store
-- Developed batch PySpark and SQL pipelines and Cloudera data marts (HDFS, Impala, Spark) holding billions of hourly customer records
-- Built churn prediction and segmentation models, and Power BI dashboards tracking campaign performance for marketing and management
-- Integrated third-party data from S3 into real-time pipelines using Lambda, RDS and IAM-based access control
+**[🌐 Live Demo / Web Dashboard](https://d28j18awjnjaet.cloudfront.net/)** · **[💻 GitHub Repository](https://github.com/bigcatego/geo-campaign-pipeline)**
 
-## 🛠 Tech stack
-**Data:** Python · SQL · PySpark (Structured Streaming) · Kafka · Kinesis · Airflow · Cloudera · PostgreSQL · Power BI
-**AWS:** S3 · Glue · Kinesis · Lambda · DynamoDB (Streams, TTL) · SNS · SQS · KMS · IAM · CloudWatch · CloudFormation/SAM · EC2 · VPC · RDS
-**Learning on the project now:** EventBridge · Step Functions · Athena
-**Engineering:** Git · GitHub Actions (CI/CD) · pytest · ruff · cfn-lint · architecture decision records · Google Cloud (Dataflow, Pub/Sub)
+An AWS-native, serverless-first rebuild of the production real-time campaign engine I built at Telkom (engineered with synthetic data).
 
-## 🎓 Certifications
-AWS Certified Solutions Architect – Associate (2026) · AWS Certified Data Engineer – Associate (in progress)
-
-## 📫 Let's connect
-[LinkedIn](https://linkedin.com/in/justbeingmrfresh) · [GitHub](https://github.com/1272371) · [Email](mailto:mncubeharmony@gmail.com)
+```text
+[Simulated Events]
+       │
+       ▼
+[Amazon Kinesis] ──► [AWS Glue Streaming (PySpark Broadcast Joins)]
+                           │                               │
+            (Valid Events) │                               │ (Quarantine ~2%)
+                           ▼                               ▼
+       [DynamoDB (State/TTL)] + [S3 Data Lake]        [S3 Quarantine Prefix]
+              │
+              ▼
+    [Lambda (Idempotent)] ──► [SNS Push Notifications]
