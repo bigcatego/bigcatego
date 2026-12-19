@@ -14,20 +14,7 @@ I design and build production-grade real-time streaming architectures, batch dat
 **[🌐 Live Demo / Web Dashboard](https://d28j18awjnjaet.cloudfront.net/)** · **[💻 GitHub Repository](https://github.com/bigcatego/geo-campaign-pipeline)**
 
 An AWS-native, serverless-first rebuild of the production real-time campaign engine I built at Telkom (engineered with synthetic data).
-
-```text
-[Simulated Events]
-       │
-       ▼
-[Amazon Kinesis] ──► [AWS Glue Streaming (PySpark Broadcast Joins)]
-                           │                               │
-            (Valid Events) │                               │ (Quarantine ~2%)
-                           ▼                               ▼
-       [DynamoDB (State/TTL)] + [S3 Data Lake]        [S3 Quarantine Prefix]
-              │
-              ▼
-    [Lambda (Idempotent)] ──► [SNS Push Notifications]
-```
+![Pipeline architecture: Kinesis to Glue streaming, split into DynamoDB, S3 data lake and quarantine, then Lambda and SNS](docs/architecture.png)
 
 ### Key Engineering Highlights
 - **Sub-15m Campaign Targeting:** Stream-processes real-time geolocations, executing broadcast joins against tower and store-zone reference datasets to detect customers inside store geofences.
