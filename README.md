@@ -11,7 +11,7 @@ I design and build production-grade real-time streaming architectures, batch dat
 
 ## 🚀 Featured Project: Real-Time Location-Based Campaign Pipeline
 
-**[🌐 Live Demo / Web Dashboard](https://d28j18awjnjaet.cloudfront.net/)** · **[💻 GitHub Repository](https://github.com/bigcatego/geo-campaign-pipeline)**
+**[🌐 Live Portfolio Site](https://d28j18awjnjaet.cloudfront.net/)** · **[💻 GitHub Repository](https://github.com/bigcatego/geo-campaign-pipeline)**
 
 An AWS-native, serverless-first rebuild of the production real-time campaign engine I built at Telkom (engineered with synthetic data).
 ![Pipeline architecture: Kinesis to Glue streaming, split into DynamoDB, S3 data lake and quarantine, then Lambda and SNS](architecture.png)
